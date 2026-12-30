@@ -1,0 +1,161 @@
+:root {
+  --sea: #0d4152;      /* 글자, 주요 면 */
+  --water: #cfe3e6;    /* 배가 떠 있는 물 */
+  --shallow: #eaf3f4;  /* 화면 바탕 */
+  --hull: #ffffff;
+  --deck: #ead9b8;     /* 갑판 */
+  --float: #ffd028;    /* 찌: 고른 자리와 다음 행동에만 쓴다 */
+  --buoy: #c5341c;     /* 마감 임박, 취소, 오류 */
+  --soft: #456a76;
+  --line: #b3ccd1;
+  --column: 430px;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--sea); -webkit-text-size-adjust: 100%; }
+body { font: 400 17px/1.5 var(--font-body), "Malgun Gothic", sans-serif; color: var(--sea); word-break: keep-all; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; padding: 0; }
+h1, h2, .boat-name { font-family: var(--font-sign), "Malgun Gothic", sans-serif; font-weight: 400; line-height: 1.2; }
+:focus-visible { outline: 3px solid var(--sea); outline-offset: 3px; }
+
+.phone { max-width: var(--column); min-height: 100dvh; margin: 0 auto; background: var(--shallow); position: relative; }
+.demo-note { padding: 7px 20px; background: var(--sea); color: #fff; font-size: 14px; }
+.with-tabs { padding-bottom: 96px; }
+.with-action { padding-bottom: 136px; }
+.blank { padding: 28px 20px; color: var(--soft); }
+.blank .button { display: inline-flex; margin-top: 16px; }
+
+/* 출조 찾기 */
+.masthead { padding: 26px 20px 18px; }
+.masthead h1 { font-size: 34px; }
+.masthead p { margin-top: 6px; color: var(--soft); }
+
+.dates { display: flex; gap: 4px; overflow-x: auto; padding: 4px 16px 10px; scrollbar-width: none; scroll-snap-type: x proximity; }
+.dates::-webkit-scrollbar { display: none; }
+.dates button { flex: 0 0 52px; height: 68px; border: 0; border-radius: 10px; background: none; scroll-snap-align: center; }
+.dates span { display: block; font-size: 14px; }
+.dates strong { display: block; font-size: 22px; font-weight: 500; line-height: 1.2; }
+.dates [data-day="일"] { color: var(--buoy); }
+.dates [aria-pressed="true"] { background: var(--sea); color: #fff; }
+
+.regions { display: flex; margin: 0 20px; border-bottom: 2px solid var(--line); }
+.regions button { flex: 1; height: 46px; border: 0; background: none; color: var(--soft); border-bottom: 4px solid transparent; margin-bottom: -2px; }
+.regions [aria-pressed="true"] { color: var(--sea); font-weight: 700; border-color: var(--sea); }
+.day-title { padding: 24px 20px 10px; font-size: 22px; }
+
+/* 목록 한 줄은 배 옆면 모양이다. 왼쪽이 배꼬리, 오른쪽 아래가 깎인 쪽이 뱃머리. */
+.trips { display: grid; gap: 14px; padding: 0 16px; }
+.trip { display: block; background: var(--hull); padding: 16px 20px 18px; border-radius: 6px 6px 72px 14px; }
+.trip:active { background: #f6fafb; }
+.trip-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+.trip .boat-name { font-size: 27px; }
+.trip-meta { display: block; }
+.left { font-weight: 700; }
+.left.few { color: var(--buoy); }
+.left.none { color: var(--soft); font-weight: 400; }
+.trip.cancelled { color: var(--soft); }
+.minideck { display: block; margin-top: 12px; max-width: 100%; }
+.minideck-hull { fill: var(--shallow); stroke: var(--sea); stroke-width: 1.5; }
+.mini-free { fill: #fff; stroke: var(--sea); stroke-width: 1.3; }
+.mini-taken { fill: #8aa5ad; }
+.mini-mine { fill: var(--sea); }
+
+/* 좌석 고르기 */
+.backbar { padding: 6px 12px; }
+.backbar a { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 8px; font-weight: 500; }
+.trip-info { padding: 6px 20px 24px; }
+.trip-info h1 { font-size: 42px; }
+.trip-info dl { display: grid; grid-template-columns: repeat(3, auto); gap: 12px 20px; margin-top: 18px; }
+dt { color: var(--soft); font-size: 15px; }
+.trip-info dd { font-weight: 700; }
+
+.water { background: var(--water); padding: 24px 0 40px; overflow: hidden; }
+.water h2 { padding: 0 20px; font-size: 24px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 10px 20px 24px; font-size: 15px; }
+.legend li { display: flex; align-items: center; gap: 6px; }
+.legend i { width: 18px; height: 18px; border-radius: 5px; border: 2px solid var(--sea); background: #fff; }
+.legend .picked { background: var(--float); }
+.legend .taken { background: #a9a08c; border-color: #a9a08c; }
+.legend .mine { background: var(--sea); }
+
+.deck { position: relative; margin: 0 auto; }
+.deck > svg { position: absolute; inset: 0; }
+.hull { fill: var(--hull); stroke: var(--sea); stroke-width: 3; }
+.planks { fill: var(--deck); }
+.cabin { fill: #fff; stroke: var(--sea); stroke-width: 2; }
+.windshield { fill: var(--water); stroke: var(--sea); stroke-width: 1.5; }
+.deck text { fill: var(--sea); font-size: 15px; text-anchor: middle; }
+
+.seat { position: absolute; width: 64px; height: 48px; border: 2px solid var(--sea); border-radius: 9px; background: #fff; font-size: 19px; font-weight: 700; }
+.seat.port { left: 18px; }
+.seat.starboard { right: 18px; }
+.seat:disabled { cursor: default; }
+.seat.taken { background: #a9a08c; border-color: #a9a08c; color: #4a4435; font-weight: 400; text-decoration: line-through; }
+.seat.mine { background: var(--sea); color: #fff; }
+.seat[aria-pressed="true"] { background: var(--float); }
+/* 자리를 고르면 난간 밖으로 줄이 나가고 찌가 뜬다. */
+.seat[aria-pressed="true"]::before, .seat[aria-pressed="true"]::after { content: ""; position: absolute; top: 50%; }
+.seat[aria-pressed="true"]::before { width: 34px; height: 2px; margin-top: -1px; background: var(--sea); animation: cast .28s ease-out; }
+.seat[aria-pressed="true"]::after { width: 15px; height: 15px; margin-top: -7.5px; border: 2px solid var(--sea); border-radius: 50%; background: linear-gradient(var(--float) 50%, var(--buoy) 50%); animation: bob .3s .2s ease-out backwards; }
+.port::before { right: 100%; transform-origin: right; }
+.port::after { right: calc(100% + 30px); }
+.starboard::before { left: 100%; transform-origin: left; }
+.starboard::after { left: calc(100% + 30px); }
+@keyframes cast { from { transform: scaleX(0); } }
+@keyframes bob { from { transform: scale(0); } }
+
+/* 아래쪽 고정 막대 */
+.action, .tabbar { position: fixed; bottom: 0; left: 50%; translate: -50% 0; width: 100%; max-width: var(--column); background: #fff; padding-bottom: env(safe-area-inset-bottom); border-top: 2px solid var(--sea); z-index: 2; }
+.action-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px 14px 20px; }
+.action-row span, .action-row strong { display: block; line-height: 1.35; }
+.action-row strong { font-size: 21px; }
+.notice:not(:empty) { padding: 10px 20px; background: #fbe6e1; color: #8f2310; font-weight: 500; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 20px; border: 2px solid var(--sea); border-radius: 10px; background: var(--float); font-weight: 700; white-space: nowrap; }
+.button:disabled { background: #e3eaec; border-color: #e3eaec; color: var(--soft); cursor: default; }
+.button.danger { background: #fff; border-color: var(--buoy); color: var(--buoy); }
+.button.quiet { background: #fff; }
+.text-button { border: 0; background: none; padding: 10px 0; min-height: 46px; text-decoration: underline; text-underline-offset: 4px; }
+.text-button.reset { display: block; margin: 24px 20px 0; color: var(--soft); }
+
+.tabbar { display: flex; }
+.tabbar a { flex: 1; display: grid; place-items: center; height: 60px; color: var(--soft); }
+.tabbar [aria-current] { color: var(--sea); font-weight: 700; box-shadow: inset 0 5px var(--sea); }
+
+/* 신청서와 예약 내용 */
+.apply, .booking { padding-left: 20px; padding-right: 20px; }
+.apply h1, .booking h1 { font-size: 32px; padding-top: 6px; }
+.lead { margin-top: 8px; }
+.summary { margin: 18px 0 26px; background: #fff; border-radius: 6px; padding: 8px 18px; }
+.summary div { display: grid; grid-template-columns: 84px 1fr; align-items: baseline; padding: 8px 0; }
+.summary dd { font-weight: 500; }
+.summary .boat-name { font-size: 23px; }
+.apply label { display: block; font-weight: 700; margin-bottom: 6px; }
+.apply input { width: 100%; height: 54px; padding: 0 14px; border: 2px solid var(--sea); border-radius: 8px; background: #fff; font-size: 18px; }
+.apply input::placeholder { color: #67838c; }
+.apply [aria-invalid="true"] { border-color: var(--buoy); }
+.field-error { min-height: 28px; padding-top: 3px; color: var(--buoy); font-size: 15px; }
+.hint { margin-top: 10px; color: var(--soft); font-size: 16px; }
+
+.status { font-weight: 700; padding: 2px 10px; border-radius: 6px; font-size: 15px; white-space: nowrap; }
+.status.pending { background: var(--float); color: var(--sea); }
+.status.confirmed { background: var(--sea); color: #fff; }
+.status.cancelled { background: #e3eaec; color: var(--soft); }
+
+.steps { display: flex; margin-top: 26px; }
+.steps li { flex: 1; position: relative; padding-top: 28px; text-align: center; color: var(--soft); }
+.steps li::before { content: ""; position: absolute; top: 0; left: 50%; width: 20px; height: 20px; margin-left: -10px; border: 2px solid var(--sea); border-radius: 50%; background: var(--shallow); z-index: 1; }
+.steps li + li::after { content: ""; position: absolute; top: 9px; right: 50%; width: 100%; height: 2px; background: var(--sea); }
+.steps .done, .steps .now { color: var(--sea); font-weight: 700; }
+.steps .done::before { background: var(--sea); }
+.steps .now::before { background: var(--float); }
+
+dialog { margin: auto; width: calc(100% - 40px); max-width: 380px; border: 0; border-radius: 12px; padding: 24px 20px 20px; color: var(--sea); }
+dialog::backdrop { background: rgb(13 65 82 / .6); }
+dialog h2 { font-size: 24px; margin-bottom: 6px; }
+.dialog-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.dialog-actions .button { padding: 0 8px; }
+
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; } }
