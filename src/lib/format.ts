@@ -15,6 +15,12 @@ export function dateLabel(key: string) {
   return `${d.getMonth() + 1}월 ${d.getDate()}일 ${DAYS[d.getDay()]}요일`;
 }
 
+/** 휴대폰 번호면 010-1234-5678 모양으로, 아니면 null. */
+export function formatPhone(text: string) {
+  const digits = text.replace(/\D/g, "");
+  return /^01\d{8,9}$/.test(digits) ? digits.replace(/^(\d{3})(\d+)(\d{4})$/, "$1-$2-$3") : null;
+}
+
 export const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
 
 export const seatList = (seats: number[]) => seats.map((s) => `${s}번`).join(", ");

@@ -2,12 +2,10 @@
 // 지금은 브라우저 저장소(localStorage)를 쓰고, 본 개발에서는 함수 안쪽만 FastAPI 호출로 바꾼다.
 
 import { BOATS, sails, takenByOthers, upcomingDates } from "./mock-data";
-import { ApiError, type Booking, type BookingWithTrip, type Trip } from "./types";
+import { ApiError, holdsSeats, type Booking, type BookingWithTrip, type Trip } from "./types";
 
 const KEY = "boat-booking-demo-v1";
 const CHANGED = "boat-booking-changed";
-
-const isActive = (b: Booking) => b.status !== "cancelled";
 
 function read(): Booking[] {
   const raw = localStorage.getItem(KEY);
@@ -59,7 +57,7 @@ function buildTrip(tripId: string, bookings: Booking[]): Trip {
     throw new ApiError("NOT_FOUND");
   }
   const mine = new Set(
-    bookings.filter((b) => b.tripId === tripId && isActive(b)).flatMap((b) => b.seats),
+    bookings.filter((b) => b.tripId === tripId && holdsSeats(b.status)).flatMap((b) => b.seats),
   );
   return {
     id: tripId,
@@ -99,7 +97,10 @@ export async function createBooking(input: {
   seats: number[];
   name: string;
   phone: string;
+  privacyAgreed: boolean;
 }): Promise<Booking> {
+  const { privacyAgreed, ...request } = input;
+  if (!privacyAgreed) throw new ApiError("PRIVACY_REQUIRED");
   return exclusive(() => {
     assertOpen(input.tripId);
     const bookings = read();
@@ -108,10 +109,11 @@ export async function createBooking(input: {
     if (lost.length) throw new ApiError("SEAT_TAKEN", lost);
 
     const booking: Booking = {
-      ...input,
+      ...request,
       id: crypto.randomUUID().slice(0, 7).toUpperCase(),
       total: trip.boat.price * input.seats.length,
       status: "pending",
+      privacyAgreedAt: new Date().toISOString(),
       createdAt: new Date().toISOString(),
     };
     write([booking, ...bookings]);
@@ -132,7 +134,7 @@ export async function getBooking(id: string): Promise<BookingWithTrip> {
 
 export async function cancelBooking(id: string): Promise<void> {
   await exclusive(() =>
-    write(read().map((b) => (b.id === id ? { ...b, status: "cancelled" as const } : b))),
+    write(read().map((b) => (b.id === id && holdsSeats(b.status) ? { ...b, status: "cancelled" as const } : b))),
   );
 }
 
