@@ -87,7 +87,6 @@ function ApplyForm() {
           <p className="field-error" id="phone-error">{errors.phone}</p>
           <p className="phone-notice" id="phone-notice" aria-live="polite">
             {phoneNumber ? <><strong>{phoneNumber}</strong> 번호로 예약 알림을 보냅니다.</> : "적은 번호로 예약 알림을 보냅니다."}
-            {" "}카카오톡으로 보내고, 실패하면 문자로 보냅니다.
           </p>
 
           <button type="button" className="text-button" onClick={() => { setName("홍길동"); setPhone("010-0000-0000"); setErrors({}); }}>
